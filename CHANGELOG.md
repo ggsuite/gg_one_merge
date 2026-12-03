@@ -2,13 +2,13 @@
 
 ## Unreleased
 
+### Added
+
+- Add the blog post of the change
+
 ### Changed
 
 - Let MergeFlow report pull requests to merge by hand
-
-MergeFlow takes an onManualMerge callback and hands it to DoMerge and WaitForMerge of gg_merge
-doMerge and waitForMerge getters
-Add index.jsonc
 
 ## 2.7.11 - 2026-12-02
 
