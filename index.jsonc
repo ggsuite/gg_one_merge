@@ -1,0 +1,45 @@
+// @license
+// Copyright (c) ggsuite
+//
+// Use of this source code is governed by terms that can be
+// found in the LICENSE file in the root of this package.
+
+{
+  // The package name, as declared in pubspec.yaml / package.json.
+  "name": "gg_one_merge",
+
+  // 1-2 sentence summary about this repo.
+  "summary": "Merge flow of the gg_one tool family: merges a feature branch into the default branch locally or through an auto-merge pull request, without checking the default branch out.",
+
+  // 1-3 bullet points: the problem space.
+  "domain": [
+    "MergeFlow: squash merge with git plumbing, or pull request + wait; release state, ticket.json removal, local main ref sync; onManualMerge for pull requests that do not merge on their own",
+    "CreatePullRequest: opens or reuses the review pull request without auto-merge",
+    "CanMerge command; isLockFile",
+  ],
+
+  // The repos this one depends on and the repos depending on it.
+  // Keep the reason or the API behind each entry, not just the name.
+  "interfaces": {
+    // "<repo-a>": "why / API"
+    "uses": {
+      "gg_merge": "CanMerge, DoMerge, WaitForMerge, MergeGit, OnManualMerge, provider urls",
+      "gg_one_core": "GgState, GgSystemCommit",
+      "gg_one_commit": "commit checks",
+      "gg_publish": "MainBranch",
+      "gg_git": "GitRetry",
+      "gg_process": "GgProcessWrapper",
+      "gg_lang": "manifests",
+      "gg_args": "command base",
+      "gg_status_printer": "progress output",
+      "gg_console_colors": "colored output",
+      "gg_log": "GgLog",
+    },
+
+    // "<repo-b>": "why / API"
+    "usedBy": {
+      "gg_one_do_publish": "MergeFlow behind the merge step of a publish",
+      "gg_one": "re-exports MergeFlow and CreatePullRequest",
+    },
+  },
+}

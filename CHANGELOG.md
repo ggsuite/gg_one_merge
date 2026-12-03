@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.8.0 - 2026-12-03
+
+### Added
+
+- Add the blog post of the change
+
+### Changed
+
+- Let MergeFlow report pull requests to merge by hand
+
 ## 2.7.11 - 2026-12-02
 
 ### Changed

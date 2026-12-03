@@ -251,6 +251,20 @@ void main() {
         expect(instance.ggLog, ggLog);
       });
 
+      test('should hand onManualMerge to the merge and the wait', () {
+        void onManualMerge(gg_merge.ManualMerge merge) {}
+        final instance = MergeFlow(ggLog: ggLog, onManualMerge: onManualMerge);
+        expect(instance.doMerge.mergeGit.onManualMerge, same(onManualMerge));
+        expect(instance.waitForMerge.onManualMerge, same(onManualMerge));
+
+        final given = MergeFlow(
+          ggLog: ggLog,
+          doMerge: mockGgMergeDoMerge,
+          onManualMerge: onManualMerge,
+        );
+        expect(given.doMerge, same(mockGgMergeDoMerge));
+      });
+
       test('should initialize with provided parameters', () {
         final instance = MergeFlow(
           ggLog: ggLog,
