@@ -9,4 +9,4 @@
 // coverage:ignore-file
 
 /// The version of the `gg_one_merge` package.
-const String ggOneMergeVersion = '2.7.11';
+const String ggOneMergeVersion = '2.8.0';
