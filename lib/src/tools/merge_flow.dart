@@ -37,9 +37,16 @@ class MergeFlow {
     GgSystemCommit? systemCommit,
     this._processWrapper = const GgProcessWrapper(),
     this._gitRetry = const GitRetry(),
+    gg_merge.OnManualMerge? onManualMerge,
   }) : _state = state ?? GgState(ggLog: ggLog),
-       _doMerge = doMerge ?? gg_merge.DoMerge(ggLog: ggLog),
-       _waitForMerge = waitForMerge ?? gg_merge.WaitForMerge(ggLog: ggLog),
+       // onManualMerge learns about a pull request that does not merge on
+       // its own; a given doMerge or waitForMerge brings its own.
+       _doMerge =
+           doMerge ??
+           gg_merge.DoMerge(ggLog: ggLog, onManualMerge: onManualMerge),
+       _waitForMerge =
+           waitForMerge ??
+           gg_merge.WaitForMerge(ggLog: ggLog, onManualMerge: onManualMerge),
        _canMerge = canMerge ?? gg_merge.CanMerge(ggLog: ggLog),
        _mainBranch = mainBranch ?? gg_publish.MainBranch(ggLog: ggLog),
        _systemCommit = systemCommit ?? GgSystemCommit(ggLog: ggLog);
@@ -50,6 +57,13 @@ class MergeFlow {
   final GgState _state;
   final gg_merge.DoMerge _doMerge;
   final gg_merge.WaitForMerge _waitForMerge;
+
+  /// The [gg_merge.DoMerge] that opens the pull request of a merge.
+  gg_merge.DoMerge get doMerge => _doMerge;
+
+  /// The [gg_merge.WaitForMerge] that waits for the pull request of a merge.
+  gg_merge.WaitForMerge get waitForMerge => _waitForMerge;
+
   final gg_merge.CanMerge _canMerge;
   final gg_publish.MainBranch _mainBranch;
   final GgSystemCommit _systemCommit;
